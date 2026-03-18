@@ -1,10 +1,10 @@
-const CACHE = 'blueprint-v1';
+const CACHE = 'blueprint-v2';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png'
+  '/blueprint/',
+  '/blueprint/index.html',
+  '/blueprint/manifest.json',
+  '/blueprint/icon-192.png',
+  '/blueprint/icon-512.png'
 ];
 
 self.addEventListener('install', e => {
