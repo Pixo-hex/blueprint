@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blueprint">
+<meta name="theme-color" content="#1A1714">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>The Blueprint — Your Empire Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EF;
+    --ink: #1A1714;
+    --ink-muted: #6B6560;
+    --ink-faint: #B0ABA5;
+    --gold: #C8A96E;
+    --gold-light: #F0E4CB;
+    --border: rgba(26,23,20,0.12);
+    --border-strong: rgba(26,23,20,0.25);
+    --surface: #FFFFFF;
+    --check-done: #1A1714;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Tenor Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* ── Header ── */
+  .masthead {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .masthead::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+
+  .masthead-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .masthead-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .masthead-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .progress-track {
+    height: 1px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: visible;
+    position: relative;
+    margin-bottom: 0.75rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .progress-text {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.15em;
+    text-align: center;
+  }
+
+  /* ── Manifesto ── */
+  .manifesto {
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-bottom: 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .manifesto-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+
+  .manifesto-attr {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+
+  .section-info { flex: 1; }
+
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .section-count {
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  /* ── Items ── */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .item:last-of-type { border-bottom: none; }
+  .item:hover { opacity: 0.7; }
+  .item:active { opacity: 0.5; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    background: var(--surface);
+  }
+
+  .check-box svg {
+    display: none;
+  }
+
+  .item.done .check-box {
+    background: var(--check-done);
+    border-color: var(--check-done);
+  }
+
+  .item.done .check-box svg { display: block; }
+
+  .item.done .item-title {
+    text-decoration: line-through;
+    color: var(--ink-faint);
+  }
+
+  .item.done .item-note { color: var(--ink-faint); opacity: 0.6; }
+
+  .item-body { flex: 1; min-width: 0; }
+
+  .item-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+    background: var(--surface);
+  }
+
+  .item-title {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+
+  .item-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-top: 5px;
+    transition: opacity 0.2s;
+  }
+
+  /* ── Day labels ── */
+  .day-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 1.25rem 0 0.5rem;
+    border-top: 1px solid var(--gold-light);
+    margin-top: 0.5rem;
+  }
+
+  .day-label:first-of-type {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  /* ── Footer ── */
+  .footer-block {
+    text-align: center;
+    padding: 3rem 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .footer-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 12px 32px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* ── Gold ornament ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3rem;
+    color: var(--gold);
+  }
+
+  .ornament-line { flex: 1; height: 1px; background: var(--gold-light); }
+  .ornament-text { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; flex-shrink: 0; }
+
+  /* ── Print styles ── */
+  @media print {
+    body { background: white; }
+    .reset-btn { display: none; }
+    .page-wrap { padding: 0 1rem; }
+    .masthead { padding: 2rem 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="masthead">
+    <p class="masthead-label">Personal Empire Plan — Day Zero</p>
+    <h1 class="masthead-title">The Blueprint</h1>
+    <p class="masthead-sub">Zero money &nbsp;·&nbsp; Zero experience &nbsp;·&nbsp; One direction</p>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="bar"></div>
+      </div>
+      <p class="progress-text" id="prog-label">0 of 0 tasks complete</p>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <p class="manifesto-quote">"The goal is not to be ready.<br>The goal is to begin."</p>
+    <p class="manifesto-attr">— Your reminder, every morning</p>
+  </div>
+
+  <!-- SECTION I — SKILLS -->
+  <div class="section" id="s-skills">
+      <div class="section-info">
+        <span class="section-title">Skills to learn</span>
+        <span class="section-count" id="c-skills">0 / 0</span>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Core</span>
+        <p class="item-title">Copywriting</p>
+        <p class="item-note">How to write words that make people feel and act. The most valuable skill you can own — for your brand and for landing freelance clients. Learn free on YouTube. Search: "copywriting for beginners".</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Core</span>
+        <p class="item-title">Instagram content strategy</p>
+        <p class="item-note">How the algorithm works, what makes content spread, how to structure a post for maximum engagement. Study 5 accounts in your niche and reverse-engineer what they do well.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Core</span>
+        <p class="item-title">Basic video editing — CapCut</p>
+        <p class="item-note">Free on your phone. Learn cuts, auto-captions, text overlays, and pacing. One beginner tutorial and one hour of practice per day — you will be competent within two weeks.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Business</span>
+        <p class="item-title">Personal finance fundamentals</p>
+        <p class="item-note">Assets vs liabilities, cash flow, compound interest, investing basics. This is content you will teach AND knowledge you will use. Start on YouTube: "personal finance for beginners".</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Luxury</span>
+        <p class="item-title">Luxury brand storytelling</p>
+        <p class="item-note">Study how Hermès, Dior, and Bottega Veneta communicate. Watch brand documentaries. Read their campaigns. Understand that luxury is sold through emotion, heritage, and scarcity — never price.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Design</span>
+        <p class="item-title">Basic graphic design — Canva</p>
+        <p class="item-note">Free. Learn minimal layouts, clean fonts, and a consistent colour palette. Your aesthetic should whisper luxury from day one. Every post should look like it belongs to the same world.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <span class="item-tag">Money</span>
+        <p class="item-title">Cold outreach and sales</p>
+        <p class="item-note">How to approach businesses, pitch your service, and close. This turns your skills into actual income. Learn the anatomy of a cold message — short, specific, and centred on their problem not your offer.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament"><div class="ornament-line"></div><span class="ornament-text">Tools</span><div class="ornament-line"></div></div>
+
+  <!-- SECTION II — TOOLS -->
+  <div class="section" id="s-tools">
+    <div class="section-header">
+      <span class="section-num">II</span>
+      <div class="section-info">
+        <span class="section-title">Tools to set up — all free</span>
+        <span class="section-count" id="c-tools">0 / 0</span>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Instagram — create your personal brand account</p>
+        <p class="item-note">Choose a clean name. Write a bio that says who you are, what you are building, and where you are going. Profile photo should be sharp and intentional — this is your first impression.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">CapCut — download and complete one beginner tutorial</p>
+        <p class="item-note">Auto-captions, text animations, transitions, music. These four things are all you need to start. Make one practice video that nobody sees — your first real one will be better because of it.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Canva — set up your brand kit</p>
+        <p class="item-note">Pick 2 colours. Pick 2 fonts. Save them as your brand kit so every post shares the same visual identity. Dark, minimal, and clean is the right direction for your luxury angle.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Notion or notes app — your content ideas vault</p>
+        <p class="item-note">Every idea, every quote, every observation goes here immediately. Your best content will come from things you notice in daily life. Do not trust yourself to remember — write it down.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Gmail — a professional email address</p>
+        <p class="item-note">You will need this for brand outreach and client communication. Keep it clean — firstname.lastname or your brand name. This is how businesses will take you seriously.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament"><div class="ornament-line"></div><span class="ornament-text">Study</span><div class="ornament-line"></div></div>
+
+  <!-- SECTION III — STUDY -->
+  <div class="section" id="s-study">
+    <div class="section-header">
+      <span class="section-num">III</span>
+      <div class="section-info">
+        <span class="section-title">Study list — watch and read this week</span>
+        <span class="section-count" id="c-study">0 / 0</span>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Watch: The story of Hermès on YouTube</p>
+        <p class="item-note">Understand why they cap production, never discount, and how a saddlery became the world's most coveted brand. Take notes. Every surprising fact is a future piece of content.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Watch: Any business breakdown of luxury brand psychology</p>
+        <p class="item-note">Search "how luxury brands make you feel poor" or "luxury brand pricing strategy". Understand the psychology behind premium positioning — this is strategy you will use yourself.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Study 5 Instagram accounts in your niche</p>
+        <p class="item-note">Find 2 finance pages, 2 luxury/business pages, 1 authentic motivational page. Analyse their top posts. What hooks do they use? How long are captions? What makes people stop scrolling and comment?</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Watch: Summary of "The 22 Immutable Laws of Marketing"</p>
+        <p class="item-note">You do not need the book. Find a 20-minute YouTube summary. The laws of positioning and differentiation will shape how you build your brand from day one. This is foundational thinking.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Watch: One copywriting basics video every day this week</p>
+        <p class="item-note">Search "copywriting for beginners" or "how to write Instagram captions that convert". By day 7 you will understand hooks, calls to action, and how to write with emotional pull.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament"><div class="ornament-line"></div><span class="ornament-text">Your 7 Days</span><div class="ornament-line"></div></div>
+
+  <!-- SECTION IV — 7 DAYS -->
+  <div class="section" id="s-days">
+    <div class="section-header">
+      <span class="section-num">IV</span>
+      <div class="section-info">
+        <span class="section-title">Day by day — the first week</span>
+        <span class="section-count" id="c-days">0 / 0</span>
+      </div>
+    </div>
+
+    <p class="day-label">Day 1 — Identity</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Decide your brand name and niche direction</p>
+        <p class="item-note">Write in your diary: who you are, who you are speaking to, and what you want them to feel when they see your page. This is your north star. Everything else follows from it.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Set up your Instagram and write your bio</p>
+        <p class="item-note">Profile photo, bio, and a link placeholder. It does not need to be perfect. It needs to exist. Perfection is the enemy of the start.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Day 2 — Visual Identity</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Open Canva and build your brand kit</p>
+        <p class="item-note">Two colours, two fonts, one aesthetic direction. Dark and minimal given your luxury angle. Commit to it — consistency over time is what builds recognition.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Make 3 practice quote cards in Canva — do not post them</p>
+        <p class="item-note">Get the spacing, font size, and feel right. These become your templates. The goal today is to have a reusable format so posting takes minutes, not hours.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Day 3 — Education</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Watch the Hermès brand story — take notes</p>
+        <p class="item-note">Write down 3 things that genuinely surprise you. Those observations are your first pieces of educational content. You now know something valuable that your audience does not.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Study 5 accounts in your niche</p>
+        <p class="item-note">What performs best, what hooks they use, how they write captions. Write everything down. You are not copying — you are understanding the language of the platform.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Day 4 — Content Planning</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Write 20 content ideas in your diary</p>
+        <p class="item-note">10 motivational posts. 5 finance lessons. 5 luxury brand breakdowns. Do not overthink them. Volume over perfection at this stage. Bad ideas today lead to good ideas tomorrow.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Plan your first 7 posts — one per day</p>
+        <p class="item-note">Decide the format (quote card, reel, talking video), the topic, and the opening hook line for each. Have all 7 ready before day 8 so you are never scrambling for ideas.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Day 5 — Learn CapCut</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Watch one CapCut beginner tutorial</p>
+        <p class="item-note">Focus on four things only: auto-captions, text animation, cuts, and music. These four tools are all you need. Do not go further until you have mastered these.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Record and edit one practice video — do not post it</p>
+        <p class="item-note">Talk about anything — what you learned today, what you are building, something you noticed. The point is to get comfortable on camera and in the editor. Every rep counts.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Day 6 — The Freelance Path</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Write a list of 10 local businesses you could approach</p>
+        <p class="item-note">Restaurants, boutiques, gyms, salons, cafes. Anyone with a weak Instagram presence is a potential client. You will approach them in week 2. Today you just identify them.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Draft a simple pitch message for social media management</p>
+        <p class="item-note">Under 5 sentences. Say what you noticed about their page, what you would do differently, and the result they can expect. Do not mention price yet. Focus entirely on their problem.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Day 7 — Prepare to Launch</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Create your first post — save it, do not publish yet</p>
+        <p class="item-note">Your Day 1 post. Tell people exactly where you are and what you are building. Raw and honest beats polished and fake every time. This is the post that starts everything.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Review the week — write in your diary what you learned</p>
+        <p class="item-note">What surprised you? What was harder than you expected? What excited you most? This reflection is not journaling for its own sake — it will become content that resonates with people in the same position.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Day 8 — post your Day 1. The empire begins.</p>
+        <p class="item-note">No more preparing. No more waiting. You will never feel fully ready and that feeling never goes away. The people who built things posted when they were not ready and figured it out on the way. Post anyway.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament"><div class="ornament-line"></div><span class="ornament-text">The Roadmap</span><div class="ornament-line"></div></div>
+
+  <!-- SECTION V — ROADMAP -->
+  <div class="section" id="s-roadmap">
+    <div class="section-header">
+      <span class="section-num">V</span>
+      <div class="section-info">
+        <span class="section-title">The roadmap — 18 to 24 months to launch</span>
+        <span class="section-count" id="c-roadmap">0 / 0</span>
+      </div>
+    </div>
+
+    <p class="day-label">Phase 1 — Foundation (Months 1 to 6)</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Build all three core skills simultaneously</p>
+        <p class="item-note">Copywriting, video editing, and Instagram strategy. These are the foundation everything else sits on. One hour of learning per day minimum, no exceptions.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Post consistently from day 8 without stopping</p>
+        <p class="item-note">4 to 5 times a week, every week. The algorithm rewards consistency and so does an audience. One bad week can set back months of momentum.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Land the first freelance client by week 4 to 8</p>
+        <p class="item-note">This is the oxygen. The content is the empire. Both run at the same time from the very beginning. No client means no income means no time to keep building.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Start developing the luxury brand concept quietly in the background</p>
+        <p class="item-note">The name, the aesthetic, the story, the product category. Nothing goes public yet but the thinking starts now. Use AI tools and online research to move faster than the founders before you ever could.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Phase 2 — Traction (Months 6 to 12)</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Grow freelance income to 3 or 4 stable clients</p>
+        <p class="item-note">This is the income floor that gives you the freedom to keep building the brand. Hit this and the pressure drops significantly.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Start teasing the brand through your content</p>
+        <p class="item-note">Behind the scenes moments, the vision, the world you're building. Not launching yet but your audience starts to feel like something is coming. This is how you build demand before supply exists.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Get serious about manufacturer research</p>
+        <p class="item-note">Use platforms like Alibaba, Faire, and direct factory directories to find the right production partner. What used to take years of physical travel and industry contacts now takes a laptop and the right searches.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Phase 3 — Build in Public (Months 12 to 18)</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Reveal the brand identity publicly</p>
+        <p class="item-note">The name, the aesthetic, the story. Your audience has been following you for over a year. They're ready. This moment lands completely differently when people already believe in you.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Order and document the product sampling process</p>
+        <p class="item-note">Bring your audience into it. Show them the samples, the decisions, the rejections. They feel like they helped build it. By the time the product exists there is already genuine demand for it.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Save enough from income to fund the first production run properly</p>
+        <p class="item-note">Luxury lives and dies on quality. A poorly made first product doesn't just fail — it permanently damages the brand. The product has to be right before it goes out.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Phase 4 — Launch (Months 18 to 24)</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Drop the first product as a release, not a launch</p>
+        <p class="item-note">Scarcity built in from day one. The audience that followed from the beginning gets access first. This is not a cold launch — it's a release to people who have been waiting for it.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">One perfect product first — everything grows from there</p>
+        <p class="item-note">Not a full collection. Not a range. One thing done properly. The brands that last are built on depth, not width. Hermès started with one product category and took decades to expand beyond it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ornament"><div class="ornament-line"></div><span class="ornament-text">Brand Development</span><div class="ornament-line"></div></div>
+
+  <!-- SECTION VI — BRAND DEVELOPMENT -->
+  <div class="section" id="s-brand">
+    <div class="section-header">
+      <span class="section-num">VI</span>
+      <div class="section-info">
+        <span class="section-title">Brand development — background work starting now</span>
+        <span class="section-count" id="c-brand">0 / 0</span>
+      </div>
+    </div>
+
+    <p class="day-label">Identity</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Decide on the brand name</p>
+        <p class="item-note">It should be easy to say, impossible to forget, and carry weight when spoken out loud. Write 20 options in your diary and live with them for a week before deciding. Great brand names feel inevitable in hindsight.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Write the brand story — why it exists and what it stands for</p>
+        <p class="item-note">Not a mission statement. A story. Where it comes from, what it believes, who it's for. Luxury brands don't sell products — they sell a world. You need to know what your world is before you can invite anyone into it.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Define the visual world — colours, fonts, mood, aesthetic</p>
+        <p class="item-note">Create a private mood board. Pull references from architecture, fashion, art, photography — anything that feels like the brand. The aesthetic should be recognisable at a glance even without a logo on it.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Product</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Decide on the first product category</p>
+        <p class="item-note">Accessories, clothing, leather goods, fragrance — pick one and go deep on it. The first product sets the tone for everything that comes after. It has to be something you understand completely and care about genuinely.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Research manufacturers and production options online</p>
+        <p class="item-note">Use Alibaba, Faire, global factory directories, and forums where founders share their sourcing experience. The information is all out there. What used to require years of industry contacts now requires an afternoon of the right research.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Study the pricing architecture of the brands you admire</p>
+        <p class="item-note">Why does a Hermès belt cost what it costs? What does that price signal? Luxury pricing is not about cost plus margin — it's about perceived value, scarcity, and positioning. Understand this deeply before you price anything.</p>
+      </div>
+    </div>
+
+    <p class="day-label">Advantage</p>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Use AI tools to accelerate what used to take teams</p>
+        <p class="item-note">Brand identity, copywriting, product visualisation, market research, trend analysis. The founders of Hermès and Dior built in a world without these tools. That gap is your advantage. Use it aggressively.</p>
+      </div>
+    </div>
+
+    <div class="item" onclick="toggle(this)">
+      <div class="check-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><polyline points="1,4 4,7 10,1" stroke="#F7F4EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="item-body">
+        <p class="item-title">Build the audience before the product exists</p>
+        <p class="item-note">This is the single biggest advantage you have over every legacy luxury brand. They had to open a shop and hope people walked in. You can have 100,000 people emotionally invested in what you're building before a single product exists.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-block">
+    <p class="footer-line">
+      "I am not preparing for success.<br>I am already in it."
+    </p>
+    <button class="reset-btn" onclick="resetAll()">Reset all progress</button>
+  </div>
+
+</div>
+
+<script>
+  const SAVE_KEY = 'empire_blueprint_v3';
+
+  const sectionMap = {
+    'c-skills':  '#s-skills',
+    'c-tools':   '#s-tools',
+    'c-study':   '#s-study',
+    'c-days':    '#s-days',
+    'c-roadmap': '#s-roadmap',
+    'c-brand':   '#s-brand'
+  };
+
+  function toggle(el) {
+    el.classList.toggle('done');
+    save();
+    updateAll();
+  }
+
+  function updateAll() {
+    const all  = document.querySelectorAll('.item');
+    const done = document.querySelectorAll('.item.done');
+    const pct  = all.length ? (done.length / all.length) * 100 : 0;
+
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('prog-label').textContent =
+      done.length + ' of ' + all.length + ' tasks complete';
+
+    Object.entries(sectionMap).forEach(([cid, sel]) => {
+      const sec  = document.querySelector(sel);
+      if (!sec) return;
+      const sAll  = sec.querySelectorAll('.item').length;
+      const sDone = sec.querySelectorAll('.item.done').length;
+      const el    = document.getElementById(cid);
+      if (el) el.textContent = sDone + ' / ' + sAll;
+    });
+  }
+
+  function save() {
+    const items = document.querySelectorAll('.item');
+    const state = Array.from(items).map(i => i.classList.contains('done'));
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  function load() {
+    try {
+      const state = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]');
+      if (!state.length) return;
+      const items = document.querySelectorAll('.item');
+      items.forEach((item, i) => {
+        if (state[i]) item.classList.add('done');
+      });
+    } catch(e) {}
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all progress? This cannot be undone.')) return;
+    document.querySelectorAll('.item.done').forEach(i => i.classList.remove('done'));
+    save();
+    updateAll();
+  }
+
+  load();
+  updateAll();
+
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+
+  // iOS install prompt
+  const isIos = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  const isStandalone = window.navigator.standalone;
+  if (isIos && !isStandalone) {
+    const banner = document.createElement('div');
+    banner.style.cssText = `
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #1A1714; color: #F7F4EF;
+      padding: 16px 20px 32px; font-family: 'Tenor Sans', sans-serif;
+      font-size: 13px; text-align: center; z-index: 9999;
+      border-top: 1px solid #C8A96E; line-height: 1.6;
+    `;
+    banner.innerHTML = `
+      <div style="color:#C8A96E;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:6px;">Install this app</div>
+      Tap the <strong style="color:#C8A96E;">Share</strong> button below, then <strong style="color:#C8A96E;">Add to Home Screen</strong>
+      <div style="margin-top:12px;cursor:pointer;font-size:11px;color:#6B6560;" onclick="this.parentElement.remove()">Dismiss</div>
+    `;
+    document.body.appendChild(banner);
+  }
+
+</script>
+</body>
+</html>
